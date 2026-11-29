@@ -2,3 +2,14 @@ obj/
 bin/
 dist/
 release/
+
+# General
+.DS_Store
+.localized
+__MACOSX/
+.AppleDouble
+.LSOverride
+Icon[]
+
+# Resource forks
+._*

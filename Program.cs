@@ -1,11 +1,11 @@
-namespace EasiUpdateCtl;
+namespace EasiUpdateBlocker;
 
 internal static class Program
 {
     [STAThread]
     private static void Main()
     {
-        Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+        // net48 没有 Application.SetHighDpiMode，DPI 感知由 app.manifest 声明
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
 

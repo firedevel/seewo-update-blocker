@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "编译 Release（不启动）",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "dotnet build EasiUpdateBlocker.App.csproj -c Release -v m",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "编译 Debug（不启动）",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "dotnet build EasiUpdateBlocker.App.csproj -c Debug -v m",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 using Microsoft.Win32;
 
-namespace EasiUpdateCtl;
+namespace EasiUpdateBlocker;
 
 public sealed class ServiceSnapshot
 {
-    public required ServiceSpec Spec { get; init; }
+    public ServiceSpec Spec { get; init; } = null!;
     public bool Exists { get; init; }
     public int State { get; init; }
     public int StartRaw { get; init; }

@@ -1,0 +1,91 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}"
+  },
+  "tasks": [
+    {
+      "label": "run",
+      "detail": "Release 编译后直接 start 启动（独立进程，不占用终端）",
+      "type": "shell",
+      "command": "start \"\" \"${workspaceFolder}\\bin\\Release\\net48\\EasiUpdateBlocker.exe\"",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": {
+          "executable": "cmd.exe",
+          "args": [
+            "/d",
+            "/c"
+          ]
+        }
+      },
+      "dependsOn": "build release",
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "build",
+      "detail": "Debug 编译，输出到 bin\\Debug\\net48",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "EasiUpdateBlocker.App.csproj",
+        "-c",
+        "Debug",
+        "-v",
+        "m"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build release",
+      "detail": "Release 编译，输出到 bin\\Release\\net48（单个 exe，无 pdb/config）",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "EasiUpdateBlocker.App.csproj",
+        "-c",
+        "Release",
+        "-v",
+        "m"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "publish",
+      "detail": "编译 Release 并复制单个 exe 到 dist",
+      "type": "shell",
+      "command": "if not exist dist mkdir dist & copy /y bin\\Release\\net48\\EasiUpdateBlocker.exe dist\\",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": {
+          "executable": "cmd.exe",
+          "args": [
+            "/d",
+            "/c"
+          ]
+        }
+      },
+      "dependsOn": "build release",
+      "problemMatcher": []
+    },
+    {
+      "label": "clean",
+      "detail": "删除 bin 与 obj",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "clean",
+        "EasiUpdateBlocker.App.csproj",
+        "-c",
+        "Release"
+      ],
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}
