@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace EasiUpdateCtl;
+namespace EasiUpdateBlocker;
 
 /// <summary>
 /// 本机希沃更新服务的固定目录与清单。三条服务不是视频展台专属，

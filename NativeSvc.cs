@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 
-namespace EasiUpdateCtl;
+namespace EasiUpdateBlocker;
 
 /// <summary>
 /// 直接走 SCM 原生 API，不依赖 sc.exe / ServiceController 包，

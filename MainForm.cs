@@ -1,4 +1,4 @@
-namespace EasiUpdateCtl;
+namespace EasiUpdateBlocker;
 
 /// <summary>
 /// 极简面板：左侧一个状态图标 + 一行状态字，右侧「重新检测」与主操作大按钮。

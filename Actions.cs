@@ -1,4 +1,4 @@
-namespace EasiUpdateCtl;
+namespace EasiUpdateBlocker;
 
 /// <summary>
 /// 清除与恢复的编排。
@@ -28,7 +28,7 @@ public static class Actions
         {
             try
             {
-                File.Move(exe, bak, true);
+                Compat.MoveOverwrite(exe, bak);
                 log(Ok + $"{spec.Name}：已改名为 {Path.GetFileName(bak)}。");
                 return true;
             }
@@ -71,7 +71,7 @@ public static class Actions
         int done = 0, failed = 0;
         foreach (var bak in files)
         {
-            string exe = bak[..^4];             // 去掉 ".bak"
+            string exe = bak.Substring(0, bak.Length - 4);   // 去掉 ".bak"
 
             if (File.Exists(exe))
             {
@@ -148,7 +148,7 @@ public static class Actions
         try
         {
             files = Directory.EnumerateFiles(Catalog.InstallRoot, "*.exe", SearchOption.AllDirectories)
-                .Where(f => Path.GetFileName(f).Contains("update", StringComparison.OrdinalIgnoreCase))
+                .Where(f => Path.GetFileName(f).IndexOf("update", StringComparison.OrdinalIgnoreCase) >= 0)
                 .ToList();
         }
         catch (Exception ex)
@@ -163,7 +163,7 @@ public static class Actions
         foreach (var file in files)
         {
             string name = Path.GetFileName(file);
-            if (name.Equals("EasiUpdateCtl.exe", StringComparison.OrdinalIgnoreCase)) continue;
+            if (name.Equals("EasiUpdateBlocker.exe", StringComparison.OrdinalIgnoreCase)) continue;
 
             if (TryMove(file, Catalog.Bak(file)))
             {
@@ -186,7 +186,7 @@ public static class Actions
         {
             try
             {
-                File.Move(from, to, true);
+                Compat.MoveOverwrite(from, to);
                 return true;
             }
             catch
